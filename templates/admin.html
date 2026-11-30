@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | FreshFold Laundry{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='pages.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1>Admin Dashboard</h1>
+    <p>Overview of all laundry orders.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <!-- |default(...) shows sample numbers until the backend sends real ones -->
+    <div class="pg-stats">
+      <div class="card pg-stat">
+        <h2>{{ total_orders|default(128) }}</h2>
+        <p>Total Orders</p>
+      </div>
+      <div class="card pg-stat">
+        <h2>{{ pending_orders|default(34) }}</h2>
+        <p>Pending Orders</p>
+      </div>
+      <div class="card pg-stat">
+        <h2>{{ completed_orders|default(94) }}</h2>
+        <p>Completed Orders</p>
+      </div>
+    </div>
+
+    <!-- Recent bookings table -->
+    <div class="card pg-table-card">
+      <h3>Recent Bookings</h3>
+
+      {% set rows = bookings if bookings else [
+        {"id": "LMS1004", "name": "Aarav Sharma", "service": "Express Laundry", "date": "22 Nov 2026", "status": "Pending"},
+        {"id": "LMS1003", "name": "Priya Singh",  "service": "Dry Cleaning",    "date": "21 Nov 2026", "status": "In Progress"},
+        {"id": "LMS1002", "name": "Rohan Verma",  "service": "Washing",         "date": "20 Nov 2026", "status": "Completed"},
+        {"id": "LMS1001", "name": "Sneha Gupta",  "service": "Ironing",         "date": "19 Nov 2026", "status": "Completed"}
+      ] %}
+
+      <div class="pg-table-scroll">
+        <table class="pg-table">
+          <thead>
+            <tr>
+              <th>Order ID</th><th>Customer</th><th>Service</th><th>Pickup Date</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for b in rows %}
+            <tr>
+              <td>{{ b.id }}</td>
+              <td>{{ b.name }}</td>
+              <td>{{ b.service }}</td>
+              <td>{{ b.date }}</td>
+              <td>
+                <span class="pg-badge
+                  {% if b.status == 'Completed' %}pg-completed
+                  {% elif b.status == 'Pending' %}pg-pending
+                  {% else %}pg-progress{% endif %}">
+                  {{ b.status }}
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

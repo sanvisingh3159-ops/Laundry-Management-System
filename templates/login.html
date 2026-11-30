@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Login | FreshFold Laundry{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='pages.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="pg-login-wrap">
+  <div class="card pg-form pg-login-card">
+    <h2>Welcome Back</h2>
+    <p class="pg-sub">Login to manage your laundry orders.</p>
+
+    <form method="post" action="{{ url_for('login') }}">
+      <div class="pg-field">
+        <label for="username">Username or Email</label>
+        <input type="text" id="username" name="username" placeholder="Enter username or email" required>
+      </div>
+
+      <div class="pg-field">
+        <label for="password">Password</label>
+        <div class="pg-pass">
+          <input type="password" id="password" name="password" placeholder="Enter password" required>
+          <button type="button" id="togglePass">Show</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn pg-full">Login</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Show / hide the password when the button is clicked
+  const passInput = document.getElementById("password");
+  const toggleBtn = document.getElementById("togglePass");
+  toggleBtn.addEventListener("click", function () {
+    const hidden = passInput.type === "password";
+    passInput.type = hidden ? "text" : "password";
+    toggleBtn.textContent = hidden ? "Hide" : "Show";
+  });
+</script>
+{% endblock %}

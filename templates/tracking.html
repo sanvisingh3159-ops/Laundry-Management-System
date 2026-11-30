@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Track Order | FreshFold Laundry{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='pages.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1>Track Your Order</h1>
+    <p>Enter your Order ID to see the latest status.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container pg-narrow">
+
+    <!-- Search form: sends order_id to the tracking route -->
+    <div class="card pg-form">
+      <form method="post" action="{{ url_for('tracking') }}">
+        <div class="pg-field">
+          <label for="order_id">Order ID</label>
+          <input type="text" id="order_id" name="order_id" placeholder="e.g. LMS1001" required>
+        </div>
+        <button type="submit" class="btn pg-full">Track Order</button>
+      </form>
+    </div>
+
+    <!-- "order" is sent by the backend. It has order.id and order.status -->
+    {% if order %}
+    <div class="card pg-result">
+      <h3>Order #{{ order.id }}</h3>
+      <p>
+        Current status:
+        <span class="pg-badge
+          {% if order.status == 'Completed' %}pg-completed
+          {% elif order.status == 'Pending' %}pg-pending
+          {% else %}pg-progress{% endif %}">
+          {{ order.status }}
+        </span>
+      </p>
+
+      {% set steps = ['Pending', 'In Progress', 'Completed'] %}
+      {% set current = steps.index(order.status) if order.status in steps else 0 %}
+
+      <ul class="pg-timeline">
+        {% for step in steps %}
+          {% if loop.index0 < current or order.status == 'Completed' %}
+            <li class="done">&#10004; {{ step }}</li>
+          {% elif loop.index0 == current %}
+            <li class="current">&#9679; {{ step }}</li>
+          {% else %}
+            <li>&#9675; {{ step }}</li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+
+    {% elif searched %}
+    <div class="pg-alert">No order found with that ID. Please check and try again.</div>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}
